@@ -18,7 +18,9 @@ cp "$bin/$name-initramfs-uImage.itb" "$bin/$name-squashfs-sysupgrade.bin" \
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 tar -C "$tmp" -xf "$out/$name-squashfs-sysupgrade.bin"
-"$WORK/staging_dir/host/bin/unsquashfs4" -no-xattrs -d "$tmp/rootfs" "$tmp"/sysupgrade-*/root lib/apk/db/installed >/dev/null
+"$WORK/staging_dir/host/bin/unsquashfs4" -no-xattrs -d "$tmp/rootfs" "$tmp"/sysupgrade-*/root lib/apk/db/installed etc/openwrt_release >/dev/null
+grep -qF "'$(cat "$bin/version.buildinfo")'" "$tmp/rootfs/etc/openwrt_release" ||
+	{ echo "image revision differs from version.buildinfo: run make package/base-files/clean and build again" >&2; exit 1; }
 sed -n 's/^P://p; s/^V:/- /p' "$tmp/rootfs/lib/apk/db/installed" | paste -d' ' - - | LC_ALL=C sort >"$out/packages.manifest"
 for p in kmod-dsa-rtl8365mb ath11k-firmware-ipq5018-qcn6122 ipq-wifi-tplink_archer-ax53-v2 \
 	kmod-ath11k-ahb kmod-qca-nss-drv kmod-qca-nss-ecm nss-firmware-ipq50xx; do
