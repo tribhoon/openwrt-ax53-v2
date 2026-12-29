@@ -1,0 +1,3 @@
+UPSTREAM_URL=https://github.com/kuncy7/openwrt-nss-edma.git
+UPSTREAM_BRANCH=c3po-tag-8021q
+UPSTREAM_COMMIT=b693f67931c4ed1f225ea264af3d78ff04105bf5
