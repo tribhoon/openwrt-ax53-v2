@@ -38,6 +38,9 @@ TP-Link Archer AX53 v2, OpenWrt with NSS offload.
 - Exact feeds and configuration: \`feeds.buildinfo\`, \`config.buildinfo\`
 - Packages: \`packages.manifest\`
 
-Install and recovery steps are in \`docs/install.md\`. Check \`sha256sums\` before flashing.
+Check \`sha256sums\` before flashing. Upgrading, going back and hardware notes are in the
+[install guide](https://github.com/tribhoon/openwrt-ax53-v2/blob/main/docs/install.md).
+
 N
+sed -n '/^## First install/,/^## Going back/p' "$repo/docs/install.md" | sed '$d' >>"$out/../$tag-notes.md"
 ls -l "$out"

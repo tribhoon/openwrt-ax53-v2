@@ -17,14 +17,16 @@ Settings are kept. Packages you added yourself are not.
 
 ## First install from TP-Link firmware
 
-The TP-Link web page only accepts signed firmware, so this needs a serial (UART)
-connection to the board, at 115200 8N1.
+Stock units only flash TP-Link's signed firmware, so the first install goes through
+U-Boot and TFTP. It needs a serial (UART) connection to the board. The UART pinout
+is not documented here.
 
-1. Set the PC to `192.168.1.10`, connect it to **LAN1**, and serve the
-   `initramfs-uImage.itb` file over TFTP.
-2. Interrupt the boot on the serial console, then:
+1. Connect to the serial console at 115200 8N1. Set up a TFTP server at
+   `192.168.1.10`, on a machine connected to **LAN1**, and put the
+   `initramfs-uImage.itb` file in it.
+2. Interrupt autoboot and load the initramfs image:
 
-   ```sh
+   ```
    setenv ipaddr 192.168.1.1
    setenv serverip 192.168.1.10
    tftpboot openwrt-qualcommax-ipq50xx-tplink_archer-ax53-v2-initramfs-uImage.itb
@@ -32,8 +34,12 @@ connection to the board, at 115200 8N1.
    ```
 
    Do not run `saveenv`.
-3. OpenWrt now runs from RAM. Install it with the `sysupgrade.bin` file as above,
-   adding `-n` so no settings are carried over.
+3. OpenWrt now runs from RAM. From the PC, copy the sysupgrade image over and flash it:
+
+   ```sh
+   scp -O openwrt-qualcommax-ipq50xx-tplink_archer-ax53-v2-squashfs-sysupgrade.bin root@192.168.1.1:/tmp/
+   ssh root@192.168.1.1 sysupgrade -n /tmp/openwrt-qualcommax-ipq50xx-tplink_archer-ax53-v2-squashfs-sysupgrade.bin
+   ```
 
 ## Going back
 
@@ -53,3 +59,13 @@ and leaves the other as it was.
   ```
 
   This only works while the other slot still holds a working OpenWrt.
+
+## Hardware notes
+
+- The device tree is based on the Archer AX55 v1, without USB: the AX53 v2 has no
+  USB port.
+- Stock U-Boot only autoboots an image with the configuration `config@mp03.3`.
+- An upgrade writes the slot that is not running, then updates `tp_boot_idx` in
+  `0:APPSBLENV`.
+- Radio calibration comes from `0:ART`, at `0x1000` for 2.4 GHz and `0x26800` for
+  5 GHz. The MAC addresses are set from the label MAC, with offsets -2 and -1.
