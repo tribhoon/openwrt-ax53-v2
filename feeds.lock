@@ -1,6 +1,6 @@
-src-git packages https://git.openwrt.org/feed/packages.git^b7b49d1f5ee459a64900c18937551e805380aa5e
-src-git luci https://git.openwrt.org/project/luci.git^c1a3ff4624c7bdc74790895f40adb6f3f2aacbb0
+src-git packages https://git.openwrt.org/feed/packages.git^08b8078c9fa080c62af27d2cae13217b866b2d38
+src-git luci https://git.openwrt.org/project/luci.git^9e20a76d20622946096bccacbe4557ddcc2adcd2
 src-git routing https://git.openwrt.org/feed/routing.git^519acc39b13a55272937b13dee6c837c9dba1a8d
-src-git telephony https://git.openwrt.org/feed/telephony.git^06feffc2c154993f555b43756ef7db6dd7e58225
-src-git video https://github.com/openwrt/video.git^c8482fac2429a5b62d396ca66b49cd43214a115e
-src-git nss https://github.com/kuncy7/nss-packages.git^8f066ac3d502199a7b073b4295add18d4b400c70
+src-git telephony https://git.openwrt.org/feed/telephony.git^bbaeee9aa6d420e2767ceae73c2bdc0772a8d549
+src-git video https://github.com/openwrt/video.git^4089200dfcc0f7a0448a9b7e3900a250f0c020e2
+src-git nss https://github.com/kuncy7/nss-packages.git^3e0f15825fd1e1cae821352925f4195bbd1a55c7
