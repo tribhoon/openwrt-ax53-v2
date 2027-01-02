@@ -35,6 +35,18 @@ make defconfig
 missing=$(grep -E '^CONFIG_PACKAGE_.*=y$' "$repo/configs/ax53v2.config" | grep -vxFf .config || true)
 [ -z "$missing" ] || { echo "dropped by defconfig:"; echo "$missing"; exit 1; } >&2
 
-make download -j"$JOBS"
+# download.pl limits only the connection time, so a server that stops sending would hang the
+# build: give up on a transfer below 1 kB/s for 60 s, and on a whole attempt after 20 minutes
+export CURL_OPTIONS="${CURL_OPTIONS:---speed-limit 1000 --speed-time 60}"
+export GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=60
+for try in 1 2 3; do
+	echo "$(date -u +%T) download, attempt $try"
+	if timeout "${DOWNLOAD_LIMIT:-20m}" make download -j"$JOBS"; then break; fi
+	echo "download attempt $try failed or took too long; unfinished files:" >&2
+	find -L dl -maxdepth 1 -name '*.dl' -printf '  %f (%s bytes)\n' >&2 || true
+	[ "$try" -lt 3 ] || exit 1
+	sleep 5
+done
+echo "$(date -u +%T) compile"
 make -j"$JOBS" || { echo "parallel build failed, repeating with one job" >&2; make -j1 V=s; }
 echo BUILD-OK
